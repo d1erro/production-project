@@ -3,9 +3,9 @@ import { StateSchema } from "@/app/providers/StoreProvider";
 
 describe("getCounter", () => {
     test("should return counter", () => {
-        const state: StateSchema = {
-            counter: { value: 10 }
-        }
+        const state = {
+            counter: { value: 10 },
+        } as StateSchema
         expect(getCounter(state)).toEqual({ value: 10 })
     })
 })

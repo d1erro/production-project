@@ -1,6 +1,6 @@
 import { classNames } from "@/shared/lib/classNames/classNames";
 import cls from "./Modal.module.scss"
-import { ReactNode, useCallback, useEffect, useRef, useState } from "react";
+import { ReactNode, useCallback, useEffect, useRef, useState, MouseEvent } from "react";
 import { Portal } from "@/shared/ui/Portal/Portal";
 
 interface ModalProps {
@@ -8,6 +8,7 @@ interface ModalProps {
     children?: ReactNode;
     isOpen?: boolean;
     onClose?: () => void;
+    lazy?: boolean;
 }
 
 const ANIMATION_DELAY = 300;
@@ -17,12 +18,19 @@ export const Modal = (props: ModalProps) => {
         className,
         children,
         isOpen = false,
-        onClose
+        onClose,
+        lazy
     } = props;
 
-    const onContentClick = (e: React.MouseEvent) => {
-        e.stopPropagation()
-    }
+    const [isClosing, setIsClosing] = useState(false);
+    const [isMounted, setIsMounted] = useState(false);
+    const timerRef = useRef<ReturnType<typeof setTimeout>>();
+
+    useEffect(() => {
+        if (isOpen) {
+            setIsMounted(true)
+        }
+    }, [isOpen]);
 
     const closeHandler = useCallback(() => {
         if (onClose) {
@@ -40,9 +48,6 @@ export const Modal = (props: ModalProps) => {
         }
     }, [closeHandler])
 
-    const [isClosing, setIsClosing] = useState(false);
-    const timerRef = useRef<ReturnType<typeof setTimeout>>();
-
     useEffect(() => {
         if (isOpen) {
             window.addEventListener("keydown", onKeyDown)
@@ -53,9 +58,17 @@ export const Modal = (props: ModalProps) => {
         }
     }, [isOpen, onKeyDown]);
 
+    const onContentClick = (e: MouseEvent) => {
+        e.stopPropagation()
+    }
+
     const mods: Record<string, boolean> = {
         [cls.opened]: isOpen,
         [cls.isClosing]: isClosing,
+    }
+
+    if (lazy && !isMounted) {
+        return null;
     }
 
     return (
