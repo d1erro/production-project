@@ -46,7 +46,6 @@ export const Button = (props: ButtonProps) => {
         <button
             type="button"
             className={classNames(cls.Button, mods, [className, cls[theme]])}
-            disabled={disabled}
             {...otherProps}
         >
             {children}
