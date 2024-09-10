@@ -1,5 +1,5 @@
-import React, { type ErrorInfo, type ReactNode } from "react"
-import { PageError } from "@/widgets/PageError"
+import React, { type ErrorInfo, type ReactNode } from 'react'
+import { PageError } from '@/widgets/PageError'
 
 interface ErrorBoundaryProps {
     children: ReactNode
@@ -9,7 +9,10 @@ interface ErrorBoundaryState {
     hasError: boolean
 }
 
-class ErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorBoundaryState> {
+class ErrorBoundary extends React.Component<
+    ErrorBoundaryProps,
+    ErrorBoundaryState
+> {
     constructor(props: ErrorBoundaryProps) {
         super(props)
         this.state = { hasError: false }
@@ -26,7 +29,7 @@ class ErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorBoundarySta
 
     render() {
         if (this.state.hasError) {
-            return <PageError/>
+            return <PageError />
         }
         return this.props.children
     }

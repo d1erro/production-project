@@ -1,8 +1,8 @@
 import { StoryFn } from "@storybook/react";
-import { StoreProvider } from "@/app/providers/StoreProvider";
+import { StateSchema, StoreProvider } from '@/app/providers/StoreProvider'
 
-export const storeDecorator = (StoryComponent: StoryFn) => (
-    <StoreProvider>
+export const storeDecorator = (state?: Partial<StateSchema>) => (StoryComponent: StoryFn) => (
+    <StoreProvider initialState={state as StateSchema}>
         <StoryComponent/>
     </StoreProvider>
 )

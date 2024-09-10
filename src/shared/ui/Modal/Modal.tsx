@@ -1,62 +1,66 @@
-import { classNames } from "@/shared/lib/classNames/classNames";
-import cls from "./Modal.module.scss"
-import { ReactNode, useCallback, useEffect, useRef, useState, MouseEvent } from "react";
-import { Portal } from "@/shared/ui/Portal/Portal";
+import { classNames } from '@/shared/lib/classNames/classNames'
+import cls from './Modal.module.scss'
+import {
+    ReactNode,
+    useCallback,
+    useEffect,
+    useRef,
+    useState,
+    MouseEvent,
+} from 'react'
+import { Portal } from '@/shared/ui/Portal/Portal'
 
 interface ModalProps {
-    className?: string;
-    children?: ReactNode;
-    isOpen?: boolean;
-    onClose?: () => void;
-    lazy?: boolean;
+    className?: string
+    children?: ReactNode
+    isOpen?: boolean
+    onClose?: () => void
+    lazy?: boolean
 }
 
-const ANIMATION_DELAY = 300;
+const ANIMATION_DELAY = 300
 
 export const Modal = (props: ModalProps) => {
-    const {
-        className,
-        children,
-        isOpen = false,
-        onClose,
-        lazy
-    } = props;
+    const { className, children, isOpen = false, onClose, lazy } = props
 
-    const [isClosing, setIsClosing] = useState(false);
-    const [isMounted, setIsMounted] = useState(false);
-    const timerRef = useRef<ReturnType<typeof setTimeout>>();
+    const [isClosing, setIsClosing] = useState(false)
+    const [isMounted, setIsMounted] = useState(false)
+    const timerRef = useRef<ReturnType<typeof setTimeout>>()
 
     useEffect(() => {
         if (isOpen) {
             setIsMounted(true)
         }
-    }, [isOpen]);
+    }, [isOpen])
 
     const closeHandler = useCallback(() => {
         if (onClose) {
-            setIsClosing(true);
+            setIsClosing(true)
             timerRef.current = setTimeout(() => {
-                onClose();
-                setIsClosing(false);
+                onClose()
+                setIsClosing(false)
             }, ANIMATION_DELAY)
         }
     }, [onClose])
 
-    const onKeyDown = useCallback((e: KeyboardEvent) => {
-        if (e.key === "Escape") {
-            closeHandler();
-        }
-    }, [closeHandler])
+    const onKeyDown = useCallback(
+        (e: KeyboardEvent) => {
+            if (e.key === 'Escape') {
+                closeHandler()
+            }
+        },
+        [closeHandler]
+    )
 
     useEffect(() => {
         if (isOpen) {
-            window.addEventListener("keydown", onKeyDown)
+            window.addEventListener('keydown', onKeyDown)
         }
         return () => {
             clearTimeout(timerRef.current)
-            window.removeEventListener("keydown", onKeyDown)
+            window.removeEventListener('keydown', onKeyDown)
         }
-    }, [isOpen, onKeyDown]);
+    }, [isOpen, onKeyDown])
 
     const onContentClick = (e: MouseEvent) => {
         e.stopPropagation()
@@ -68,7 +72,7 @@ export const Modal = (props: ModalProps) => {
     }
 
     if (lazy && !isMounted) {
-        return null;
+        return null
     }
 
     return (
@@ -81,5 +85,5 @@ export const Modal = (props: ModalProps) => {
                 </div>
             </div>
         </Portal>
-    );
-};
+    )
+}

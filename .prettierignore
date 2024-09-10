@@ -1,0 +1,18 @@
+# Ignore artifacts:
+build
+coverage
+.github
+.gitignore
+config
+json-server
+node_modules
+public
+storybook-static
+.eslintrc.js
+.stylelintrc.json
+babel.config.json
+package.json
+package-lock.json
+README.md
+tsconfig.json
+webpack.config.ts

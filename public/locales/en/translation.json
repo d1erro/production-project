@@ -6,5 +6,10 @@
   "Произошла непредвиденная ошибка": "An unexpected error occurred",
   "Обновить страницу": "Update page",
   "Свернуть/Развернуть": "Toggle",
-  "Войти": "Sign In"
+  "Войти": "Sign In",
+  "Введите логин": "Enter login",
+  "Введите пароль": "Enter password",
+  "Форма авторизации": "Authorization form",
+  "Вы ввели неверный логин или пароль": "You have entered an incorrect login or password",
+  "Ошибка": "Error"
 }

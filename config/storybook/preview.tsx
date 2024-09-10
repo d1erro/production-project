@@ -3,6 +3,7 @@ import { styleDecorator } from "@/shared/config/storybook/styleDecorator";
 import { themeDecorator } from "@/shared/config/storybook/themeDecorator";
 import { Theme } from "@/app/providers/ThemeProvider";
 import { routerDecorator } from "@/shared/config/storybook/routerDecorator";
+import { storeDecorator } from '@/shared/config/storybook/storeDecorator'
 
 const preview: Preview = {
     // parameters: {
@@ -17,7 +18,8 @@ const preview: Preview = {
     decorators: [
         styleDecorator,
         themeDecorator(Theme.LIGHT),
-        routerDecorator
+        routerDecorator,
+        storeDecorator()
     ]
 };
 

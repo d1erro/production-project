@@ -1,14 +1,14 @@
-import { classNames } from "@/shared/lib/classNames/classNames"
-import cls from "./Sidebar.module.scss"
-import { useState } from "react"
-import { ThemeSwitcher } from "@/widgets/ThemeSwitcher"
-import { LangSwitcher } from "@/widgets/LangSwitcher"
-import { Button, ButtonSize, ButtonTheme } from "@/shared/ui/Button/Button"
-import { AppLink, AppLinkTheme } from "@/shared/ui/AppLink/AppLink";
-import { useTranslation } from "react-i18next";
-import { RoutePath } from "@/shared/config/routerConfig/routerConfig";
-import AboutIcon from "@/shared/assets/icons/about_icon.svg";
-import MainIcon from "@/shared/assets/icons/main_icon.svg"
+import { classNames } from '@/shared/lib/classNames/classNames'
+import cls from './Sidebar.module.scss'
+import { useState } from 'react'
+import { ThemeSwitcher } from '@/widgets/ThemeSwitcher'
+import { LangSwitcher } from '@/widgets/LangSwitcher'
+import { Button, ButtonSize, ButtonTheme } from '@/shared/ui/Button/Button'
+import { AppLink, AppLinkTheme } from '@/shared/ui/AppLink/AppLink'
+import { useTranslation } from 'react-i18next'
+import { RoutePath } from '@/shared/config/routerConfig/routerConfig'
+import AboutIcon from '@/shared/assets/icons/about_icon.svg'
+import MainIcon from '@/shared/assets/icons/main_icon.svg'
 
 interface SidebarProps {
     className?: string
@@ -18,15 +18,17 @@ export const Sidebar = ({ className }: SidebarProps) => {
     const [collapsed, setCollapsed] = useState(false)
 
     const onToggle = () => {
-        setCollapsed(prev => !prev)
+        setCollapsed((prev) => !prev)
     }
 
-    const { t } = useTranslation();
+    const { t } = useTranslation()
 
     return (
         <div
             data-testid="sidebar"
-            className={classNames(cls.Sidebar, { [cls.collapsed]: collapsed }, [className])}
+            className={classNames(cls.Sidebar, { [cls.collapsed]: collapsed }, [
+                className,
+            ])}
         >
             <Button
                 data-testid="sidebar-toggle"
@@ -36,7 +38,7 @@ export const Sidebar = ({ className }: SidebarProps) => {
                 square
                 size={ButtonSize.L}
             >
-                {collapsed ? ">" : "<"}
+                {collapsed ? '>' : '<'}
             </Button>
 
             <div className={cls.items}>
@@ -45,8 +47,8 @@ export const Sidebar = ({ className }: SidebarProps) => {
                     to={RoutePath.main}
                     className={cls.item}
                 >
-                    <MainIcon className={cls.icon}/>
-                    <span className={cls.link}>{t("Главная страница")}</span>
+                    <MainIcon className={cls.icon} />
+                    <span className={cls.link}>{t('Главная страница')}</span>
                 </AppLink>
 
                 <AppLink
@@ -54,20 +56,15 @@ export const Sidebar = ({ className }: SidebarProps) => {
                     to={RoutePath.about}
                     className={cls.item}
                 >
-                    <AboutIcon className={cls.icon}/>
-                    <span className={cls.link}>{t("О сайте")}</span>
+                    <AboutIcon className={cls.icon} />
+                    <span className={cls.link}>{t('О сайте')}</span>
                 </AppLink>
-
             </div>
 
             <div className={cls.switchers}>
-                <ThemeSwitcher/>
-                <LangSwitcher
-                    className={cls.lang}
-                    short={collapsed}
-                />
+                <ThemeSwitcher />
+                <LangSwitcher className={cls.lang} short={collapsed} />
             </div>
-
         </div>
     )
 }

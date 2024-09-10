@@ -12,7 +12,8 @@ module.exports = {
         "plugin:react/recommended",
         "plugin:jest-dom/recommended",
         "plugin:storybook/recommended",
-        "plugin:react-hooks/recommended"
+        "plugin:react-hooks/recommended",
+        "prettier",
     ],
     parser: "@typescript-eslint/parser",
     overrides: [
@@ -42,11 +43,13 @@ module.exports = {
     },
     rules: {
         "react/react-in-jsx-scope": "off",
-        "@typescript-eslint/indent": ["error", 4],
-        "object-curly-spacing": ["error", "always"],
-        "quotes": ["error", "double", {
-            "avoidEscape": true, "allowTemplateLiterals": true
-        }],
+        // "@typescript-eslint/indent": ["error", 4],
+        // "object-curly-spacing": ["error", "always"],
+        // "quotes": ["error", "double", {
+        //     "avoidEscape": true, "allowTemplateLiterals": true
+        // }],
+        "@typescript-eslint/ban-ts-comment": "warn",
+        "@typescript-eslint/no-unused-vars": "off",
         "@typescript-eslint/explicit-function-return-type": "off",
         "@typescript-eslint/space-before-function-paren": "off",
         "@typescript-eslint/no-non-null-assertion": "off",

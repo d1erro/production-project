@@ -1,12 +1,12 @@
-import { createSlice } from "@reduxjs/toolkit"
-import { CounterSchema } from "../types/CounterSchema";
+import { createSlice } from '@reduxjs/toolkit'
+import { CounterSchema } from '../types/CounterSchema'
 
 const initialState: CounterSchema = {
-    value: 0
+    value: 0,
 }
 
 export const counterSlice = createSlice({
-    name: "counter",
+    name: 'counter',
     initialState: initialState,
     reducers: {
         increment: (state) => {

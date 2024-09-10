@@ -1,5 +1,5 @@
-import { Button } from "@/shared/ui/Button/Button"
-import { useEffect, useState } from "react"
+import { Button } from '@/shared/ui/Button/Button'
+import { useEffect, useState } from 'react'
 
 export const BugButton = () => {
     const [error, setError] = useState(false)
@@ -14,11 +14,7 @@ export const BugButton = () => {
         setError(true)
     }
 
-    return (
-        <Button onClick={onThrow}>
-            {/*Throw Error*/}
-        </Button>
-    )
+    return <Button onClick={onThrow}>{/*Throw Error*/}</Button>
 }
 
 export default BugButton
