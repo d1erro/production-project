@@ -33,13 +33,15 @@ export const DynamicModuleLoader = (props: DynamicModuleLoaderProps) => {
             }
         )
 
-        if (removeAfterUnmount) {
-            Object.entries(reducers).forEach(
-                ([name, reducer]: ReducersListEntry) => {
-                    store.reducerManager.remove(name, reducer)
-                    dispatch({ type: `@DESTROY ${name} reducer` })
-                }
-            )
+        return () => {
+            if (removeAfterUnmount) {
+                Object.entries(reducers).forEach(
+                    ([name, reducer]: ReducersListEntry) => {
+                        store.reducerManager.remove(name, reducer)
+                        dispatch({ type: `@DESTROY ${name} reducer` })
+                    }
+                )
+            }
         }
         // eslint-disable-next-line
     }, [])
