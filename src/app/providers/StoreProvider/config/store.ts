@@ -5,8 +5,12 @@ import { userReducer } from "@/entities/User";
 import { useDispatch, useSelector, useStore } from 'react-redux'
 import { createReducerManager } from '@/app/providers/StoreProvider/config/reducerManager'
 
-export const createReduxStore = (initialState?: StateSchema) => {
+export const createReduxStore = (
+    initialState?: StateSchema,
+    asyncReducers?: Partial<ReducersMapObject<StateSchema>>
+) => {
     const rootReducers: ReducersMapObject<StateSchema> = {
+        ...asyncReducers,
         counter: counterReducer,
         user: userReducer,
     }
