@@ -1,10 +1,9 @@
-import { lazy } from 'react'
+import { FC, lazy } from 'react'
 
-export const MainPageAsync = lazy(
+export const MainPageAsync = lazy<FC>(
     async () =>
         await new Promise((response) => {
             setTimeout(() => {
-                // @ts-expect-error
                 response(import('./MainPage'))
             }, 1500)
         })
