@@ -16,6 +16,9 @@ export const Primary: Story = {
     args: {
         isOpen: true,
     },
+    parameters: {
+        chromatic: { delay: 5000 },
+    },
 }
 
 export const Dark: Story = {
