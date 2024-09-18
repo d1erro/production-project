@@ -1,16 +1,16 @@
 import type { Meta, StoryObj } from '@storybook/react'
-import { themeDecorator } from '@/shared/config/storybook/themeDecorator'
-import { Theme } from '@/app/providers/ThemeProvider'
-import { LoginModal } from '@/features/AuthByUsername'
 
-const meta = {
+import { LoginModal } from './LoginModal'
+import { Theme } from '@/app/providers/ThemeProvider'
+import { themeDecorator } from '@/shared/config/storybook/themeDecorator'
+
+const meta: Meta<typeof LoginModal> = {
     title: 'features/LoginModal',
     component: LoginModal,
-    tags: ['autodocs'],
-} satisfies Meta<typeof LoginModal>
-
+}
 export default meta
-type Story = StoryObj<typeof meta>
+
+type Story = StoryObj<typeof LoginModal>
 
 export const Primary: Story = {
     args: {
