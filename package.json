@@ -15,7 +15,7 @@
     "test:unit": "jest --config ./config/jest/jest.config.ts",
     "storybook": "storybook dev -p 6006 -c ./config/storybook",
     "storybook:build": "storybook build -c ./config/storybook",
-    "test:ui": "npx chromatic --force-rebuild --config-file ./config/chromatic/chromatic.config.json",
+    "test:ui": "npx chromatic --config-file ./config/chromatic/chromatic.config.json",
     "test:ui:accept": "npx chromatic --auto-accept-changes --config-file ./config/chromatic/chromatic.config.json",
     "test:ui:zero": "npx chromatic --exit-zero-on-changes --config-file ./config/chromatic/chromatic.config.json"
   },
