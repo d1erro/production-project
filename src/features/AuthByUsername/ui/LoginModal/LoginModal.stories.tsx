@@ -25,5 +25,8 @@ export const Dark: Story = {
     args: {
         isOpen: true,
     },
+    parameters: {
+        chromatic: { delay: 5000 },
+    },
     decorators: [themeDecorator(Theme.DARK)],
 }
