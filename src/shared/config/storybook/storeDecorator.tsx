@@ -8,7 +8,7 @@ const defaultAsyncReducers: Partial<ReducersMapObject<StateSchema>> = {
 }
 
 export const storeDecorator = (
-    state: Partial<StateSchema>,
+    state?: Partial<StateSchema>,
     asyncReducers?: Partial<ReducersMapObject<StateSchema>>
 ) => (StoryComponent: StoryFn) => (
     <StoreProvider
