@@ -3,3 +3,4 @@
 /.idea
 /storybook-static
 .env
+build-storybook.log

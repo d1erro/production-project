@@ -1,7 +1,10 @@
 {
+  "$schema": "https://www.chromatic.com/config-file.schema.json",
   "projectId": "Production project",
+  "autoAcceptChanges": "main",
+  "exitOnceUploaded": true,
   "externals": ["public/**"],
-  "junitReport": true,
   "onlyChanged": true,
-  "storybookBuildDir": "./storybook-static"
+  "skip": "dependabot/**",
+  "buildScriptName": "storybook:build"
 }
